@@ -1,31 +1,33 @@
 import React from 'react';
-import { View, Text, StyleSheet, FlatList } from 'react-native';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import ArtCard from './ArtCard';
 
-export default function GalleryList({ data }) {
+export default function GalleryList({ data, navigation }) {
   return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>Gallery</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>Gallery</Text>
 
       <FlatList
         data={data}
         numColumns={2}
         keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => <ArtCard item={item} />}
+        renderItem={({ item }) => (
+          <ArtCard item={item} navigation={navigation} />
+        )}
         columnWrapperStyle={{ justifyContent: 'space-between' }}
+        scrollEnabled={false}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  section: {
-    paddingHorizontal: 20,
-    marginTop: 20
+  container: {
+    padding: 15
   },
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: '500',
+  title: {
+    fontSize: 18,
+    fontWeight: 'bold',
     marginBottom: 10
   }
 });
