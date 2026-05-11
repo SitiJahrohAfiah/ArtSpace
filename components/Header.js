@@ -14,9 +14,9 @@ export default function Header({ navigation }) {
 
       <TouchableOpacity 
         style={styles.button}
-        onPress={() => navigation.navigate('About')}
+        onPress={() => navigation.navigate('Search')}
       >
-        <Text style={styles.btnText}>About</Text>
+        <Text style={styles.btnText}>Search</Text>
       </TouchableOpacity>
 
     </View>
